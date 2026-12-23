@@ -1,0 +1,219 @@
+# API Reference
+
+Generated from the source by LDoc on every push to `main`. The guides are in the sidebar.
+
+## Modules
+
+- [appimages](API-appimages): Bitmaps compiled into the executable.
+- [classes.ThemeManager](API-classes.ThemeManager): Applies the active theme to the live IUP widget tree and switches themes at runtime.
+- [classes.Themes.lunar_space](API-classes.Themes.lunar_space): Lunar's reactive background (core.ui.Background): a space scene shared by the dark and light
+- [core.classes.IupFFI](API-core.classes.IupFFI): Direct LuaJIT FFI access to IUP's attribute entry points.
+- [core.classes.Theme](API-core.classes.Theme): Active-theme palette registry.
+- [core.classes.Themes.shell_rules](API-core.classes.Themes.shell_rules): The window's own furniture, the same in every rule set: the top bar and what shares it.
+- [core.classes.host.Database](API-core.classes.host.Database): Owned local databases.
+- [core.classes.host.Http](API-core.classes.host.Http): HTTP routes owned by registered extensions.
+- [core.headless](API-core.headless): Headless Lunar: the extension host without a window.
+- [core.imgui.Classes](API-core.imgui.Classes): The class registry of the ImGui host: what each `iup.<class>` constructor builds.
+- [core.imgui.Color](API-core.imgui.Color): IUP colour strings to packed ImGui colours.
+- [core.imgui.DialogFit](API-core.imgui.DialogFit): Keeps secondary dialogs whole: big enough for their content, never bigger than the
+- [core.imgui.Draw](API-core.imgui.Draw): The draw context widgets paint with, and IUP's `iup.Draw*` canvas API on top of it.
+- [core.imgui.Element](API-core.imgui.Element): The retained half of the ImGui host: one element per `iup.*` constructor call.
+- [core.imgui.Fonts](API-core.imgui.Fonts): IUP font strings to ImGui fonts.
+- [core.imgui.Layout](API-core.imgui.Layout): IUP's layout, in Lua, for the ImGui host's element tree.
+- [core.imgui.Runtime](API-core.imgui.Runtime): The frame loop of the ImGui host.
+- [core.imgui.attrs](API-core.imgui.attrs): IUP attribute registrations, generated from the patched IUP 3.32 sources by
+- [core.imgui.backend.Native](API-core.imgui.backend.Native): The native backend: `lunarimgui` (the C module in src/cpp/lunarimgui.cpp) with its hot
+- [core.imgui.backend.Null](API-core.imgui.backend.Null): A backend with no window: the same calls as the native one, recorded in memory.
+- [core.imgui.backend.contract](API-core.imgui.backend.contract): The backend contract: what `core.imgui` needs from a platform backend.
+- [core.imgui.cimgui](API-core.imgui.cimgui): Dear ImGui's C API (cimgui) through LuaJIT's FFI, for code that wants ImGui itself.
+- [core.imgui.iup](API-core.imgui.iup): The `iup` table of the ImGui host: IUP's Lua API over a virtual widget tree.
+- [core.imgui.keys](API-core.imgui.keys): IUP's key codes, generated from IUP 3.32's iupkey.h (do not edit by hand).
+- [core.imgui.motion](API-core.imgui.motion): Motion inside widgets: values that ease toward their target, frame by frame.
+- [core.imgui.native.compositor](API-core.imgui.native.compositor): ImGui-host compositor compatible with Lunar's native compositor module.
+- [core.imgui.native.iupffi](API-core.imgui.native.iupffi): `core.classes.IupFFI` on the ImGui host.
+- [core.imgui.native.iupraw](API-core.imgui.native.iupraw): The `iupraw` module on the ImGui host: a port of src/c/libs/iupraw_wrap.c.
+- [core.imgui.native.themeapply](API-core.imgui.native.themeapply): `themeapply` has no ImGui counterpart: its fast path wrote attributes straight into
+- [core.imgui.native.winframe](API-core.imgui.native.winframe): The main window's frame on the ImGui host: Lunar's title bar in place of the caption.
+- [core.imgui.native.winredraw](API-core.imgui.native.winredraw): `winredraw` held WM_SETREDRAW across a batch of IUP changes.
+- [core.imgui.syscolors](API-core.imgui.syscolors): The system colours of the emulated native controls.
+- [core.imgui.widgets.badge](API-core.imgui.widgets.badge): A badge: a short word in a thin outline, such as where a row's data came from.
+- [core.imgui.widgets.boxes](API-core.imgui.widgets.boxes): IUP's layout containers on the ImGui host: hbox, vbox, zbox, fill, cbox, gridbox,
+- [core.imgui.widgets.dialog](API-core.imgui.widgets.dialog): Dialog-level classes: `dialog`, `timer`, `filedlg`, `messagedlg`, `clipboard`, and the
+- [core.imgui.widgets.dropbutton](API-core.imgui.widgets.dropbutton): IupDropButton on the ImGui host: a port of iup_dropbutton.c (IUP 3.32 + Lunar fork).
+- [core.imgui.widgets.flatbutton](API-core.imgui.widgets.flatbutton): IupFlatButton on the ImGui host: a port of iup_flatbutton.c (IUP 3.32 + Lunar fork).
+- [core.imgui.widgets.flatdraw](API-core.imgui.widgets.flatdraw): IUP's flat-control drawing (iup_draw.c and the fork's GDI+ paths), on the draw context.
+- [core.imgui.widgets.flatframe](API-core.imgui.widgets.flatframe): IupFlatFrame on the ImGui host: a port of iup_flatframe.c (IUP 3.32 + Lunar fork).
+- [core.imgui.widgets.flatgrid](API-core.imgui.widgets.flatgrid): Port of Lunar's IupFlatGrid (iup-fork patch 0022, src/iup_flatgrid.c): a virtual cell grid.
+- [core.imgui.widgets.flatlabel](API-core.imgui.widgets.flatlabel): IupFlatLabel on the ImGui host: a port of iup_flatlabel.c (IUP 3.32 + Lunar fork).
+- [core.imgui.widgets.flatlist](API-core.imgui.widgets.flatlist): IupFlatList, ported from iup_flatlist.c (Lunar's fork: patches 0003, 0005 and 0006).
+- [core.imgui.widgets.flatrows](API-core.imgui.widgets.flatrows): Port of Lunar's IupFlatRows (iup-fork patches 0020 and 0022, src/iup_flatrows.c): a virtual
+- [core.imgui.widgets.flatseek](API-core.imgui.widgets.flatseek): Port of Lunar's IupFlatSeek (iup-fork patch 0022, src/iup_flatseek.c): a seek bar.
+- [core.imgui.widgets.flatsegmented](API-core.imgui.widgets.flatsegmented): Port of Lunar's IupFlatSegmented (iup-fork patch 0020, src/iup_flatsegmented.c): a joined
+- [core.imgui.widgets.flattoggle](API-core.imgui.widgets.flattoggle): IupFlatToggle on the ImGui host: a port of iup_flattoggle.c with Lunar's patches
+- [core.imgui.widgets.image](API-core.imgui.widgets.image): Image classes: `iup.imagergba`, `iup.imagergb` and `iup.image`.
+- [core.imgui.widgets.rawutil](API-core.imgui.widgets.rawutil): Shared pieces of the ports of Lunar's own IUP controls (iup_flatgrid.c, iup_flatrows.c,
+- [core.imgui.widgets.split](API-core.imgui.widgets.split): IupSplit on the ImGui host: a port of iup_split.c with Lunar's patches (patch 0008:
+- [core.lib.CarbonLayout](API-core.lib.CarbonLayout): IBM Carbon Design System spacing scale and layout vocabulary.
+- [core.lib.Compositor](API-core.lib.Compositor): Per-dialog retained scene manager over a platform backend.
+- [core.lib.Diff](API-core.lib.Diff): Line and intraline comparisons without UI or platform dependencies.
+- [core.lib.EventLoop](API-core.lib.EventLoop): The headless host's event loop: timers, process jobs and the copas scheduler
+- [core.lib.ExtensionManifest](API-core.lib.ExtensionManifest): Extension manifest loader, validator, and merger.
+- [core.lib.ExtensionModules](API-core.lib.ExtensionModules): A private module cache and `require` for one extension.
+- [core.lib.FeedbackClient](API-core.lib.FeedbackClient): HTTP client for submitting structured feedback to the configured backend.
+- [core.lib.FileSecrets](API-core.lib.FileSecrets): Read-only, file-based secret store for the headless host on Linux servers,
+- [core.lib.HttpServer](API-core.lib.HttpServer): Small, connection-closing HTTP/1.1 server driven by the host's Copas loop.
+- [core.lib.HttpTokens](API-core.lib.HttpTokens): Read administrator tokens and manage digests for extension-issued tokens.
+- [core.lib.Instance](API-core.lib.Instance): One running copy per user, and a way for a second launch to talk to it.
+- [core.lib.Mcp](API-core.lib.Mcp): Read-first MCP registry and JSON-RPC protocol, independent of transports.
+- [core.lib.McpTransport](API-core.lib.McpTransport): Nonblocking stdio and Streamable HTTP (JSON response mode) adapters.
+- [core.lib.MotionClock](API-core.lib.MotionClock): Monotonic clock and system motion preferences for the animation driver.
+- [core.lib.MotionEasing](API-core.lib.MotionEasing): Cubic-bezier easing evaluation for the motion system.
+- [core.lib.MotionTokens](API-core.lib.MotionTokens): IBM Carbon Design System motion tokens: durations, easing curves, choreography.
+- [core.lib.NativeStatus](API-core.lib.NativeStatus): Which optional native pieces loaded, for the startup log and Help > Window
+- [core.lib.OrgProfile](API-core.lib.OrgProfile): Organization profiles: which company a Lunar install belongs to, and what that
+- [core.lib.OrgSources](API-core.lib.OrgSources): Publishers offered for a first organization pack installation.
+- [core.lib.PageTransitions](API-core.lib.PageTransitions): Tab page transitions: what the outgoing and incoming pages do as one replaces the other.
+- [core.lib.ProcessJob](API-core.lib.ProcessJob): Run a tool as a job that streams JSON-lines events (the engine protocol).
+- [core.lib.RouteUri](API-core.lib.RouteUri): Serializer and parser for `lunar://` route URIs.
+- [core.lib.Scene](API-core.lib.Scene): Pure scene validation, ordering, and input hit testing.
+- [core.lib.Service](API-core.lib.Service): The background service: the headless host, run for this user without a console.
+- [core.lib.SplitMotion](API-core.lib.SplitMotion): Smooth dragging for `iup.split` dividers.
+- [core.lib.UpdateDownload](API-core.lib.UpdateDownload): Stage a GitHub MSI in the local cache without blocking the UI.
+- [core.lib.Updater](API-core.lib.Updater): Published GitHub release discovery and the Windows install relauncher.
+- [core.lib.async](API-core.lib.async): Cooperative async bridge for the host and every extension.
+- [core.lib.attr](API-core.lib.attr): Reading IUP's `_IUP`-prefixed (internal) attributes from Lua.
+- [core.lib.desktop](API-core.lib.desktop): Desktop geometry: work area and Windows taskbar state.
+- [core.lib.filescan](API-core.lib.filescan): Shared directory traversal primitives for plugins and the host.
+- [core.lib.handle](API-core.lib.handle): Stable identity for IUP handles.
+- [core.lib.http](API-core.lib.http): HTTP(S) requests that never block the window, for the host and extensions.
+- [core.lib.https](API-core.lib.https): HTTPS requests that authenticate the server: certificate chain **and** host name.
+- [core.lib.log](API-core.lib.log): Central application logging built on LuaLogging.
+- [core.lib.machine](API-core.lib.machine): Per-machine identity resolver for run records and backend attribution.
+- [core.lib.sqlite](API-core.lib.sqlite): Small synchronous SQLite binding.
+- [core.lib.tree](API-core.lib.tree): Move widgets between (and within) containers without rebuilding them.
+- [core.lib.validate](API-core.lib.validate): Thin, defensive wrapper around the `tableshape` schema library.
+- [core.lib.winbatch](API-core.lib.winbatch): Paint a burst of window moves at once.
+- [core.lsp.Discover](API-core.lsp.Discover): Find a language server the machine already has.
+- [core.lsp.Json](API-core.lsp.Json): JSON for the language-server client.
+- [core.lsp.Uri](API-core.lsp.Uri): `file:` URIs and file paths, both ways.
+- [core.lui](API-core.lui): Lunar UI: components, hooks and a reconciler over the `iup` API.
+- [core.lui.driver](API-core.lui.driver): The host driver: everything the reconciler does to widgets, behind one small table.
+- [core.lui.hooks](API-core.lui.hooks): Hooks: the state model of function components, as a self-contained component model.
+- [core.lui.primitives](API-core.lui.primitives): The primitives: one entry per host widget kind, declared as data.
+- [core.lui.props](API-core.lui.props): Typed props and the attributes they become.
+- [core.lui.reconciler](API-core.lui.reconciler): The reconciler: turns elements into host widgets and keeps them in step.
+- [core.lui.scheduler](API-core.lui.scheduler): The commit queue: state updates mark roots dirty; a flush renders and commits them.
+- [core.lui.store](API-core.lui.store): A tiny observable store, for state shared between components and plain Lua code.
+- [core.lui.test](API-core.lui.test): Testing components the way a user meets them: rendered, clicked, typed into.
+- [core.lui.vnode](API-core.lui.vnode): Elements: the plain-table description of what a component wants on screen.
+- [core.platform](API-core.platform): The one place Lunar asks the operating system for anything.
+- [core.platform.bytes](API-core.platform.bytes): Bulk byte work: comparing long texts, scanning for non-ASCII bytes and byte arrays that
+- [core.platform.fullscreen](API-core.platform.fullscreen): Put a mapped dialog in fullscreen and back, the way the platform does it.
+- [core.platform.path](API-core.platform.path): Path helpers for one operating system's rules.
+- [core.platform.posix](API-core.platform.posix): Linux/POSIX backend for `core.platform`.
+- [core.platform.win32](API-core.platform.win32): Windows backend for `core.platform`.
+- [core.ui.Adaptive](API-core.ui.Adaptive): Pages that fit the pane they are in.
+- [core.ui.AddressDialog](API-core.ui.AddressDialog): Modal dialog for opening a `lunar://` addressable view or plugin action.
+- [core.ui.AnimatedIcon](API-core.ui.AnimatedIcon): Icons that move: a play and pause morph, and now-playing equalizer bars.
+- [core.ui.AppearanceSettings](API-core.ui.AppearanceSettings): The host's own "Appearance" settings section: palette, light or dark, and motion.
+- [core.ui.Background](API-core.ui.Background): Reactive backgrounds: a theme's declared background layers, bound to signals.
+- [core.ui.BackgroundWindow](API-core.ui.BackgroundWindow): Keeps Lunar running after its window closes, and brings the window back.
+- [core.ui.CellGrid](API-core.ui.CellGrid): Thin Lua API for the native virtual cell grid (a contact sheet, or a horizontal shelf).
+- [core.ui.Diagnostics](API-core.ui.Diagnostics): Help > Window Diagnostics: the numbers that decide the layout, the org pack
+- [core.ui.DiffModel](API-core.ui.DiffModel): Presentation rows for a comparison.
+- [core.ui.FeedbackDialog](API-core.ui.FeedbackDialog): Feedback dialog that lets the user edit, send, copy, or save a pre-filled draft.
+- [core.ui.FolderDialog](API-core.ui.FolderDialog): Themed, in-app folder picker built entirely from IUP flat controls.
+- [core.ui.Fullscreen](API-core.ui.Fullscreen): Fullscreen for a page: the window covers its monitor and everything around the page
+- [core.ui.Glass](API-core.ui.Glass): Lunar's Liquid Glass: a static backdrop and the glass surfaces that sample it.
+- [core.ui.Kit](API-core.ui.Kit): Small shared pieces every tool page is built from: Carbon icons that follow the
+- [core.ui.ListEntrance](API-core.ui.ListEntrance): Staggered entrance animation for a set of sibling IUP widgets.
+- [core.ui.MenuBar](API-core.ui.MenuBar): Builds the host application menu bar: File, View, Extensions, Help.
+- [core.ui.ModalMotion](API-core.ui.ModalMotion): Modal entrance and exit: the scrim, the arrival, and the two ways out.
+- [core.ui.ModeIcon](API-core.ui.ModeIcon): The moon and sun: a mark that turns from one into the other.
+- [core.ui.NameDialog](API-core.ui.NameDialog): Modal single-line text prompt, drawn entirely with flat controls.
+- [core.ui.PosterCache](API-core.ui.PosterCache): Posters decoded off the UI thread, scaled once to cell pixels, kept in a bounded cache.
+- [core.ui.ProgressMotion](API-core.ui.ProgressMotion): Eased progress: a bar that moves rather than teleports.
+- [core.ui.RowList](API-core.ui.RowList): Thin Lua API for the native virtual row canvas and joined option control.
+- [core.ui.SeekBar](API-core.ui.SeekBar): Thin Lua API for the native seek bar.
+- [core.ui.ShellBudget](API-core.ui.ShellBudget): Height budget for the shell's root tabs.
+- [core.ui.StatusIcon](API-core.ui.StatusIcon): Theme-aware status indicator widget backed by `core.ui.VectorIcon`.
+- [core.ui.TabStripView](API-core.ui.TabStripView): A toolbar view of the main tab tree.
+- [core.ui.ThemeReactor](API-core.ui.ThemeReactor): Shared theme-reactivity registry for paint-time widgets.
+- [core.ui.Toast](API-core.ui.Toast): Carbon toast notification: the one animated surface the host was missing.
+- [core.ui.VectorIcon](API-core.ui.VectorIcon): Runtime SVG vector icon library backed by NanoSVG, replacing the offline PNG pipeline.
+- [core.ui.VideoHost](API-core.ui.VideoHost): A native window for video, and a libmpv player that draws into it.
+- [core.ui.WelcomeTour](API-core.ui.WelcomeTour): Multi-page welcome tour dialog shown on first launch.
+- [core.ui.WindowChrome](API-core.ui.WindowChrome): The window frame and native menus follow the theme.
+- [core.ui.WorkspaceFrame](API-core.ui.WorkspaceFrame): Rounded workspace junctions against the top, left and bottom toolbars.
+- [imgui.scintilla.document](API-imgui.scintilla.document): A new empty document with no references (Document::Document).
+- [imgui.widgets.flattabs](API-imgui.widgets.flattabs): The page transition running on a strip, or nil: `{ from, to, name, progress }`.
+- [imgui.widgets.text](API-imgui.widgets.text): The text as lines: { s = offset of the first byte (0-based), t = text, w = its width once
+- [imgui.widgets.winscrollbar](API-imgui.widgets.winscrollbar): Geometry of one bar along its length: arrow, track, thumb (nil when there is none) and
+- [iupraw](API-iupraw): Expose raw IUP handle pointers to LuaJIT FFI code.
+- [lib.LunarShell](API-lib.LunarShell): Lunar's prompt commands.
+- [lib.PackInstall](API-lib.PackInstall): Archive checks and transaction used by the elevated organization pack helper.
+- [lib.PackSource](API-lib.PackSource): Locations supported by organization pack publishers.
+- [lib.PackUpdate](API-lib.PackUpdate): Discover and stage updates from an organization pack's publisher.
+- [lib.PackUpdateHelper](API-lib.PackUpdateHelper): Bundled worker entry points.
+- [lib.PackUpdateWindows](API-lib.PackUpdateWindows): Windows transport and detached handoff for organization packs.
+- [lib.TerminalBuffer](API-lib.TerminalBuffer): Bounded scrollback, retaining styles only while their text is retained.
+- [lib.utf16](API-lib.utf16): The byte length and UTF-16 unit count of the character that starts at byte index i
+- [logscan](API-logscan): Native log scanner for the Log File Parser plugin.
+- [lsp.SemanticTokens](API-lsp.SemanticTokens): Decode relative LSP tokens without widgets or a running server.
+- [process](API-process): Child processes with separate, non-blocking output streams (POSIX/Linux).
+- [sci](API-sci): IupScintilla for the host: opens the control and reaches the Scintilla
+- [subprocess](API-subprocess): Spawn and manage child processes for Windows.
+- [svgicon](API-svgicon): Wrap NanoSVG rasterised pixels as IUP image handles.
+- [themeapply](API-themeapply): Batch-apply and restore IUP widget attributes in a single C crossing.
+- [ui.Page](API-ui.Page): Declarative tool workspace.
+- [ui.StateIcon](API-ui.StateIcon): Named-state SVG icons.
+- [ui.Terminal](API-ui.Terminal): A Lunar CLI prompt in the workspace.
+- [ui.ViewLayout](API-ui.ViewLayout): Remembered shell visibility, animated by the host's shared motion director.
+- [winredraw](API-winredraw): Batch window repaints by suspending and resuming drawing.
+
+## Classes
+
+- [core.classes.Activity](API-core.classes.Activity): Everything Lunar is doing in the background, for this session only.
+- [core.classes.CommandRegistry](API-core.classes.CommandRegistry): What the command bar can do: every command, from the host and from extensions.
+- [core.classes.Extension](API-core.classes.Extension): Base class for application extensions (plugins).
+- [core.classes.ExtensionManager](API-core.classes.ExtensionManager): Discovers, loads, tracks, and reloads plugin extensions.
+- [core.classes.HostAPI](API-core.classes.HostAPI): The surface the application host exposes to extensions.
+- [core.classes.MotionDirector](API-core.classes.MotionDirector): The animation scheduler: one timer, every animation, one off-switch.
+- [core.classes.PaneGrid](API-core.classes.PaneGrid): Split the workspace: show any tabs side by side, whoever wrote them.
+- [core.classes.SettingsManager](API-core.classes.SettingsManager): Manages persistent application settings in `settings.json` under the per-user config folder (`%APPDATA%\Lunar Extension Host`, `~/.config/lunar`).
+- [core.classes.TabGroups](API-core.classes.TabGroups): Extension tab groups: a tree of `iup.flattabs` strips.
+- [core.classes.TabOrder](API-core.classes.TabOrder): Drag-and-drop behaviour for the host's tab strips.
+- [core.classes.TaskRunner](API-core.classes.TaskRunner): Tasks: named commands the command bar can run, like a code editor's.
+- [core.classes.Themes.OneDarkProTheme](API-core.classes.Themes.OneDarkProTheme): One Dark Pro theme — Fluent 2 graphics language with One Dark Pro colors.
+- [core.classes.Themes.OneLightTheme](API-core.classes.Themes.OneLightTheme): One Light theme: the daylight half of the "One" palette, paired with One Dark Pro.
+- [core.classes.Themes.Theme](API-core.classes.Themes.Theme): Base class for all Lunar theme implementations.
+- [core.lib.SystemTheme](API-core.lib.SystemTheme): "Match system theme": follow the operating system's light/dark mode.
+- [core.lsp.Client](API-core.lsp.Client): One running language server: start, `initialize`, the open documents, the
+- [core.lsp.Diagnostics](API-core.lsp.Diagnostics): Every diagnostic the language servers have published, keyed by file.
+- [core.lsp.Documents](API-core.lsp.Documents): The documents a language server has open: `didOpen`, debounced `didChange`,
+- [core.lsp.Registry](API-core.lsp.Registry): The language servers extensions have contributed, and the running client
+- [core.lsp.Rpc](API-core.lsp.Rpc): JSON-RPC 2.0 on top of a message transport: request ids, replies, timeouts,
+- [core.lsp.Transport](API-core.lsp.Transport): Language Server Protocol base transport: `Content-Length` framed messages
+- [core.ui.ActivityPanel](API-core.ui.ActivityPanel): The Activity popover: what is running, what just ended, and a way back to it.
+- [core.ui.CheckList](API-core.ui.CheckList): Scrollable multi-select list with per-row textual checkboxes backed by a single `iup.flatlist`.
+- [core.ui.CodeBinder](API-core.ui.CodeBinder): Connects one `core.ui.CodeView` to the language server for its file.
+- [core.ui.CodePopup](API-core.ui.CodePopup): The two small windows a code view raises: the hover card and the completion list.
+- [core.ui.CodeView](API-core.ui.CodeView): A code view: monospaced text with line numbers, syntax colour, and the hooks a
+- [core.ui.CodeWorkbench](API-core.ui.CodeWorkbench): The host's code surfaces: the Code tab, the Problems tab, the problem count in
+- [core.ui.CommandPalette](API-core.ui.CommandPalette): The command bar's popup: a field and a filtered list, opened above the bottom toolbar.
+- [core.ui.ContextMenu](API-core.ui.ContextMenu): Declarative wrapper around IUP popup menus for the right-click actions pattern.
+- [core.ui.DiffView](API-core.ui.DiffView): Read-only comparison surface in the Code workbench.
+- [core.ui.FlatDropdown](API-core.ui.FlatDropdown): A dropdown drawn by IUP itself instead of the native combo box.
+- [core.ui.FlatField](API-core.ui.FlatField): A text field drawn by the app instead of by Windows.
+- [core.ui.MonitorFit](API-core.ui.MonitorFit): Keeps the main window's MAXSIZE/MINSIZE on the monitor it is actually on.
+- [core.ui.ProblemsPanel](API-core.ui.ProblemsPanel): The Problems page: every diagnostic the language servers have published, in
+- [core.ui.ReorderableList](API-core.ui.ReorderableList): Multi-select IUP list with mouse drag-to-reorder, per-row colouring, and an optional right-click menu.
+- [core.ui.Scrim](API-core.ui.Scrim): Background dimming: the page receding behind a modal surface.
+- [core.ui.SettingsView](API-core.ui.SettingsView): The host-owned, centralized Settings surface.
+- [core.ui.StatusBar](API-core.ui.StatusBar): The bottom status bar: background work, a status line, extension status elements and the
+- [core.ui.TabDragMotion](API-core.ui.TabDragMotion): Drag feedback and folder-creation motion for the tab strips.
+- [core.ui.TabTransition](API-core.ui.TabTransition): Sliding-pane motion for tab switches.
+- [core.ui.ThemeTransition](API-core.ui.ThemeTransition): The fade between two themes.
+- [core.ui.TitleBar](API-core.ui.TitleBar): The window caption: the light/dark button, top toolbar tabs and the view controls.
+- [core.ui.ToolRail](API-core.ui.ToolRail): The left toolbar: an independent view of root tabs, never a group's child strip.
+- [core.ui.UpdateCheck](API-core.ui.UpdateCheck): Discover published GitHub releases, offer an update, and stage it before exit.
