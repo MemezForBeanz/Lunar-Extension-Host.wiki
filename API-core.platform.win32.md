@@ -279,24 +279,6 @@ have the setting (before Windows 10 1809) or it can't be read.
 
 - `boolean|nil`
 
-### `set_app_icon()`
-
-No-op on Windows: the window icon is the exe's ICON resource (`ICON="IUP"`).
-
-**Returns**
-
-- `boolean`: false
-- `string`: why
-
-### `apply_native_style()`
-
-Native widget styling is GTK-only; Windows draws its native controls itself.
-
-**Returns**
-
-- `boolean`: false
-- `string`: why
-
 ### `launch(path)`
 
 Start the program at `path` detached, so it keeps running after this one exits.

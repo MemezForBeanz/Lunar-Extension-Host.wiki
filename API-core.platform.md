@@ -141,19 +141,6 @@ so).
 `probe_dir(path)`: `"ok"`, `"denied"`, `"missing"` or `"unreachable"`, for
 telling a folder this account may not read from one that isn't there.
 
-### `apply_native_style()`
-
-`apply_native_style([css])`: bring the toolkit's native widgets (GTK menu bar,
-text entries) to the density Lunar's layout expects.
-
-Call once after IupOpen,
-before building windows. Returns false and why where there is nothing to do.
-
-### `set_app_icon()`
-
-`set_app_icon(dir)`: make lunar-<size>.png in `dir` every window's icon where
-the toolkit needs that at runtime (GTK); Windows uses the exe's icon resource.
-
 ### `system_dark()`
 
 `system_dark()`: true when the OS is in dark mode, false in light mode, nil

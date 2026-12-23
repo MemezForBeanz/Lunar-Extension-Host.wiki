@@ -4,7 +4,6 @@ Generated from the source by LDoc on every push to `main`. The guides are in the
 
 ## Modules
 
-- [appimages](API-appimages): Bitmaps compiled into the executable.
 - [classes.ThemeManager](API-classes.ThemeManager): Applies the active theme to the live IUP widget tree and switches themes at runtime.
 - [classes.Themes.lunar_space](API-classes.Themes.lunar_space): Lunar's reactive background (core.ui.Background): a space scene shared by the dark and light
 - [core.classes.IupFFI](API-core.classes.IupFFI): Direct LuaJIT FFI access to IUP's attribute entry points.
@@ -31,7 +30,7 @@ Generated from the source by LDoc on every push to `main`. The guides are in the
 - [core.imgui.motion](API-core.imgui.motion): Motion inside widgets: values that ease toward their target, frame by frame.
 - [core.imgui.native.compositor](API-core.imgui.native.compositor): ImGui-host compositor compatible with Lunar's native compositor module.
 - [core.imgui.native.iupffi](API-core.imgui.native.iupffi): `core.classes.IupFFI` on the ImGui host.
-- [core.imgui.native.iupraw](API-core.imgui.native.iupraw): The `iupraw` module on the ImGui host: a port of src/c/libs/iupraw_wrap.c.
+- [core.imgui.native.iupraw](API-core.imgui.native.iupraw): The `iupraw` module on the ImGui host: a port of the C module of the retired IUP host.
 - [core.imgui.native.themeapply](API-core.imgui.native.themeapply): `themeapply` has no ImGui counterpart: its fast path wrote attributes straight into
 - [core.imgui.native.winframe](API-core.imgui.native.winframe): The main window's frame on the ImGui host: Lunar's title bar in place of the caption.
 - [core.imgui.native.winredraw](API-core.imgui.native.winredraw): `winredraw` held WM_SETREDRAW across a batch of IUP changes.
@@ -149,7 +148,6 @@ Generated from the source by LDoc on every push to `main`. The guides are in the
 - [imgui.widgets.flattabs](API-imgui.widgets.flattabs): The page transition running on a strip, or nil: `{ from, to, name, progress }`.
 - [imgui.widgets.text](API-imgui.widgets.text): The text as lines: { s = offset of the first byte (0-based), t = text, w = its width once
 - [imgui.widgets.winscrollbar](API-imgui.widgets.winscrollbar): Geometry of one bar along its length: arrow, track, thumb (nil when there is none) and
-- [iupraw](API-iupraw): Expose raw IUP handle pointers to LuaJIT FFI code.
 - [lib.LunarShell](API-lib.LunarShell): Lunar's prompt commands.
 - [lib.PackInstall](API-lib.PackInstall): Archive checks and transaction used by the elevated organization pack helper.
 - [lib.PackSource](API-lib.PackSource): Locations supported by organization pack publishers.
@@ -161,15 +159,11 @@ Generated from the source by LDoc on every push to `main`. The guides are in the
 - [logscan](API-logscan): Native log scanner for the Log File Parser plugin.
 - [lsp.SemanticTokens](API-lsp.SemanticTokens): Decode relative LSP tokens without widgets or a running server.
 - [process](API-process): Child processes with separate, non-blocking output streams (POSIX/Linux).
-- [sci](API-sci): IupScintilla for the host: opens the control and reaches the Scintilla
 - [subprocess](API-subprocess): Spawn and manage child processes for Windows.
-- [svgicon](API-svgicon): Wrap NanoSVG rasterised pixels as IUP image handles.
-- [themeapply](API-themeapply): Batch-apply and restore IUP widget attributes in a single C crossing.
 - [ui.Page](API-ui.Page): Declarative tool workspace.
 - [ui.StateIcon](API-ui.StateIcon): Named-state SVG icons.
 - [ui.Terminal](API-ui.Terminal): A Lunar CLI prompt in the workspace.
 - [ui.ViewLayout](API-ui.ViewLayout): Remembered shell visibility, animated by the host's shared motion director.
-- [winredraw](API-winredraw): Batch window repaints by suspending and resuming drawing.
 
 ## Classes
 

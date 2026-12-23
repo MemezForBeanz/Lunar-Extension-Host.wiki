@@ -259,70 +259,14 @@ the "Match system theme" timer polls the probe instead).
 
 - `boolean|nil`
 
-### `BASE_CSS()`
+### `move_window()`
 
-Lunar's base stylesheet for the few native GTK widgets IUP uses (menu bar,
-text entries).
-
-Desktop themes pad these for touch-friendly sizes: Mint-Y's
-entries are 34px+ tall and its menu bar taller than IUP lays out for, which
-made the Settings search field a 62px row and pushed the header under the
-menu bar. This brings them to the density the layout is designed for (the
-same as Windows); colours stay the desktop theme's for now.
-
-### `apply_native_style([css])`
-
-Install `css` (default `M.BASE_CSS`) for every GTK widget in this process, at
-application priority so it beats the desktop theme.
-
-Call after IupOpen and
-before the windows are built. No-op (false + why) outside a GTK host.
-
-**Parameters**
-
-- `css` `string`
+Moving a mapped dialog is Win32-only: native Wayland clients can't place their own
+windows, and the dialog entrance that asks for it does without.
 
 **Returns**
 
-- `boolean`
-- `string|nil`: why not
-
-### `set_app_icon(dir)`
-
-Give every window the Lunar icon: GTK's default icon list, which a window
-without its own icon uses for its title bar, the taskbar/panel and Alt+Tab
-(`_NET_WM_ICON`).
-
-IUP's `ICON="IUP"` names a Windows resource and is ignored
-on GTK, so this is what puts the icon on Linux windows. Call after IupOpen and
-before the windows are shown.
-
-**Parameters**
-
-- `dir` `string`: folder holding lunar-<size>.png
-
-**Returns**
-
-- `boolean`
-- `string|nil`: why not
-
-### `move_window(iup, dlg, x, y)`
-
-Move a mapped dialog (GtkWindow) without resizing it.
-
-A no-op returning false
-on native Wayland, where clients can't place their own windows.
-
-**Parameters**
-
-- `iup`: the IUP binding (unused here)
-- `dlg`: IUP dialog handle
-- `x` `number`: screen x
-- `y` `number`: screen y
-
-**Returns**
-
-- `boolean`
+- `boolean`: false
 
 ### `clock.now()`
 

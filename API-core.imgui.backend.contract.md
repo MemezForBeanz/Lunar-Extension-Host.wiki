@@ -95,7 +95,7 @@ window(op) calls every backend answers.
 - `is_maximized`
 - `is_minimized`
 
-### `WINDOW_OPTIONAL(fullscreen, caption, custom_frame, icon, hwnd, window_size, tray, traytip, tray_image, tray_balloon, tray_balloon_title, videohost_create, videohost, videohost_frame, videohost_destroy, popup_open, popup_place, popup_focus, popup_hwnd, popup_close, popup_state, popup_frame, overlay_open, overlay_place, overlay_close, monitor)`
+### `WINDOW_OPTIONAL(fullscreen, caption, custom_frame, icon, hwnd, window_size, tray_available, tray, traytip, tray_image, tray_balloon, tray_balloon_title, videohost_create, videohost, videohost_frame, videohost_destroy, popup_open, popup_place, popup_focus, popup_hwnd, popup_close, popup_state, popup_frame, overlay_open, overlay_place, overlay_close, monitor)`
 
 window(op) calls the host uses when the backend answers them.
 
@@ -107,6 +107,7 @@ window(op) calls the host uses when the backend answers them.
 - `icon`
 - `hwnd`
 - `window_size`
+- `tray_available`: () -> false when no desktop panel is showing the tray icon
 - `tray`
 - `traytip`
 - `tray_image`
